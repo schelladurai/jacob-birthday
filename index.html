@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Jacob!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Belleza&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #F7F3ED; /* Warm cream background */
+            color: #333;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- Section 1: Hero --- */
+        .hero-section {
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            display: block;
+        }
+
+        /* Confetti Container (Fixed over viewport) */
+        #confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        /* Pastel Circles */
+        .confetti-circle {
+            position: absolute;
+            top: -20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: fall linear infinite;
+        }
+
+        /* Danish Flags */
+        .confetti-flag {
+            position: absolute;
+            top: -30px;
+            width: 18px;
+            height: 12px;
+            background-color: #C60C30; /* Dannebrog Red */
+            animation: fallSway linear infinite;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* Flag Cross Lines */
+        .confetti-flag::before {
+            content: '';
+            position: absolute;
+            top: 5px; /* horizontal crossbar */
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #FFFFFF;
+        }
+        .confetti-flag::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 6px; /* vertical crossbar, slightly left of center */
+            width: 2px;
+            background: #FFFFFF;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        @keyframes fallSway {
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); }
+            25% { transform: translateY(25vh) rotate(15deg) translateX(15px); }
+            75% { transform: translateY(75vh) rotate(-15deg) translateX(-15px); }
+            100% { transform: translateY(110vh) rotate(5deg) translateX(0); }
+        }
+
+        /* --- Section 2: Message Cards --- */
+        .wishes-title {
+            font-family: 'Belleza', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2D5E52; /* Grounding the title with a dark tone */
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            border-radius: 20px;
+            padding: 35px 30px;
+            color: #FFFDF8; /* Creamy white text for contrast */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            opacity: 0; /* Starting state for fade-in */
+            transform: translateY(20px);
+            animation: fadeInLift 0.8s ease forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Hover Lift Animation */
+        .card:hover {
+            transform: translateY(-5px) !important; /* overrides fade-in transform slightly on hover */
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        @keyframes fadeInLift {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Specific Card Modifiers */
+        .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .message {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .name {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-bottom: 40px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .card.full-width {
+                grid-column: auto;
+            }
+            .wishes-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="confetti-container"></div>
+
+    <div class="container">
+        <section class="hero-section">
+            <img src="Minimalist Birthday Card with Floating Message Cards.jpg" alt="Happy Birthday Jacob - Nyhavn" class="hero-image">
+        </section>
+
+        <section class="messages-section">
+            <h2 class="wishes-title">Wishes from the team</h2>
+            
+            <div class="card-grid">
+                <div class="card" style="background-color: #C75B3A; animation-delay: 0.1s;">
+                    <p class="message">Tillykke med fødselsdagen Jacob! 🌞🎂🦜🎉</p>
+                    <p class="name">Sara</p>
+                </div>
+
+                <div class="card" style="background-color: #3D7A5F; animation-delay: 0.3s;">
+                    <p class="message">Tillykke med fødselsdagen Jacob. I genuinely look forward to every conversation with you. You have this rare ability to make people feel heard while also pushing the work to be better. Grateful to be on this team with you. Hope you have the best birthday!</p>
+                    <p class="name">Sherlie</p>
+                </div>
+
+                <div class="card" style="background-color: #D4943C; animation-delay: 0.5s;">
+                    <p class="message">Happy Birthday Jacob! Hope your day is filled with fun, plenty of coffee, and a well-deserved break from everything else 😇</p>
+                    <p class="name">Debarati</p>
+                </div>
+
+                <div class="card" style="background-color: #3A6B8C; animation-delay: 0.7s;">
+                    <p class="message">Hyvää syntymäpäivää, Jacob. Hope you are celebrated properly</p>
+                    <p class="name">Christian</p>
+                </div>
+
+                <div class="card" style="background-color: #9B5E7A; animation-delay: 0.9s;">
+                    <p class="message">Happy birthday! I hope you have a wonderful day and enjoy the sunshine that comes with it! Also remember to eat cake, lots of it! 🍰</p>
+                    <p class="name">Anne</p>
+                </div>
+
+                <div class="card" style="background-color: #B87840; animation-delay: 1.1s;">
+                    <p class="message">Happy Birthday, Jacob! 🎉 Hope your day is filled with fun, lovely wishes, and just enough gifts to keep you smiling and feeling special all day!</p>
+                    <p class="name">Nida</p>
+                </div>
+
+                <div class="card full-width" style="background-color: #2D5E52; animation-delay: 1.3s;">
+                    <p class="message">Happy Birthday, Jacob! 🎉 Wishing you a fantastic day filled with great people, good laughs, and everything that makes you smile. Hope this year brings you all the best. Cheers to you! 🥳</p>
+                    <p class="name">Sogol</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            🇩🇰 With love from the D365 Business Central Design & Research team
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('confetti-container');
+            const pastelColors = ['#FFD1DC', '#FFDFBA', '#FFFFBA', '#BAFFC9', '#BAE1FF'];
+            
+            // Generate 20 Pastel Circles
+            for (let i = 0; i < 20; i++) {
+                const circle = document.createElement('div');
+                circle.classList.add('confetti-circle');
+                
+                // Random properties
+                circle.style.left = Math.random() * 100 + 'vw';
+                circle.style.backgroundColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                circle.style.animationDuration = (Math.random() * 4 + 4) + 's'; // falls between 4s and 8s
+                circle.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(circle);
+            }
+
+            // Generate 10 Danish Flags
+            for (let i = 0; i < 10; i++) {
+                const flag = document.createElement('div');
+                flag.classList.add('confetti-flag');
+                
+                // Random properties (Flags fall slower: between 7s and 12s)
+                flag.style.left = Math.random() * 100 + 'vw';
+                flag.style.animationDuration = (Math.random() * 5 + 7) + 's'; 
+                flag.style.animationDelay = Math.random() * 5 + 's';
+                
+                container.appendChild(flag);
+            }
+        });
+    </script>
+</body>
+</html>
